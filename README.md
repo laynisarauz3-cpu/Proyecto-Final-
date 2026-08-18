@@ -1,157 +1,114 @@
 # 🎮 GAME IMPACT
 
-## Proyecto Final de Programación 3
+## Videojuegos y desarrollo personal
 
-### Página Web HTML5
+Proyecto web desarrollado como actividad final de HTML5, CSS3 y JavaScript.
 
----
-
-## 👥 Diseñado y creado por
-
-- **Laynis Araúz**
-- **Cristel del Carmen**
+La página web presenta información sobre los videojuegos y su posible influencia en el desarrollo de diferentes habilidades, además de explicar sus beneficios, riesgos y la importancia de utilizarlos de manera responsable.
 
 ---
 
-## 📌 Tema del proyecto
+## 👩‍💻 Diseñado y creado por
 
-**La influencia de los videojuegos en las personas: beneficios,
-habilidades, aspectos positivos y posibles riesgos.**
+**Laynis Araúz**
+
+**Cristel Vega**
 
 ---
 
-## 🎯 Objetivo
+## 🎯 Objetivo del proyecto
 
-Desarrollar una página web utilizando **HTML5, CSS3 y JavaScript**
-para presentar información sobre la influencia de los videojuegos
-en las personas.
+El objetivo de GAME IMPACT es presentar de una manera interactiva y visual cómo los videojuegos pueden relacionarse con diferentes habilidades como:
 
-La página muestra tanto los posibles beneficios como los riesgos
-relacionados con el uso de videojuegos y presenta ejemplos de
-diferentes títulos conocidos.
+- 🧠 Pensamiento crítico
+- 🧩 Resolución de problemas
+- 🎯 Atención
+- 🤝 Trabajo en equipo
+- 🎨 Creatividad
+- ⚡ Reacción
+- 🗺️ Planificación
+- 💬 Comunicación
+- 🔄 Adaptación
+- 🏆 Perseverancia
 
-El proyecto busca presentar una visión equilibrada de los
-videojuegos, demostrando que pueden contribuir al desarrollo de
-diferentes habilidades cuando se utilizan de manera adecuada,
-pero que también pueden generar consecuencias negativas cuando
-existe un uso excesivo o poco responsable.
+También se presentan algunos posibles aspectos negativos relacionados con el uso excesivo de los videojuegos.
 
 ---
 
 ## 🎮 Videojuegos incluidos
 
-La página presenta información sobre diferentes videojuegos
-conocidos:
+El proyecto contiene información sobre diferentes videojuegos:
 
-- ⛏️ **Minecraft**
-- 🔥 **Free Fire**
-- ⚔️ **Mobile Legends**
-- 🧱 **Roblox**
-- 🚗 **GTA**
-- 👑 **Honor of Kings**
+- ⛏️ Minecraft
+- 🔥 Free Fire
+- ⚔️ Mobile Legends
+- 🧱 Roblox
+- 🚗 Grand Theft Auto
+- 👑 Honor of Kings
 
-Cada videojuego cuenta con información específica, incluyendo
-datos curiosos, posibles aspectos positivos y posibles aspectos
-negativos relacionados con su utilización.
+Cada videojuego cuenta con información específica, incluyendo:
 
----
-
-## 🧠 Contenido de la página
-
-La página contiene:
-
-1. Introducción a los videojuegos.
-2. Beneficios de los videojuegos.
-3. Habilidades que pueden desarrollarse.
-4. Aspectos positivos.
-5. Posibles aspectos negativos.
-6. Información individual de diferentes videojuegos.
-7. Datos curiosos.
-8. Datos positivos y negativos de los videojuegos.
-9. Recomendaciones para un uso responsable.
-10. Cuestionario interactivo.
-11. Resultado automático del cuestionario.
-12. Conclusión del proyecto.
+- Descripción
+- Aspecto positivo
+- Posible aspecto negativo
+- Dato curioso
 
 ---
 
 ## 💻 Tecnologías utilizadas
 
-### HTML5
+El proyecto fue desarrollado utilizando:
 
-HTML5 se utiliza para crear la estructura y organizar el
-contenido de la página web.
+- HTML5
+- CSS3
+- JavaScript
 
-Entre sus elementos se encuentran:
+El desarrollo se realizó utilizando:
 
-- Encabezados.
-- Párrafos.
-- Imágenes.
-- Botones.
-- Secciones.
-- Enlaces.
-- Formularios.
-- Tarjetas de información.
-- Ventanas de información.
-- Pie de página.
+**Visual Studio Code**
 
 ---
 
-### 🎨 CSS3
+## ⚙️ Funciones del proyecto
 
-CSS3 se utiliza para diseñar y mejorar la apariencia visual
-de la página.
+La página incluye diferentes elementos interactivos:
 
-Se utiliza para:
-
-- Colores.
-- Fondos.
-- Degradados.
-- Tarjetas.
-- Bordes.
-- Sombras.
-- Animaciones.
-- Efectos visuales.
-- Diseño adaptable.
-- Menú de navegación.
-- Ventanas de información.
-- Organización de los elementos.
-
-El diseño utiliza diferentes colores y contrastes inspirados
-en el mundo de los videojuegos para crear una página llamativa,
-moderna y fácil de utilizar.
+- 🎮 Menú de navegación
+- 🔎 Información individual de cada videojuego
+- 🪟 Ventanas modales
+- 🧠 Sección de beneficios
+- ⚡ Sección de habilidades
+- ⚖️ Comparación entre aspectos positivos y negativos
+- 🎮 Recomendaciones para un uso responsable
+- 🏆 Cuestionario interactivo
+- 📊 Sistema de puntuación
+- 🌙 Modo oscuro
+- ☀️ Modo claro
+- 🎨 Fondo con efecto RGB
+- ✨ Bordes con efectos RGB
+- 📱 Diseño adaptable para dispositivos móviles
+- 📝 Formulario interactivo
 
 ---
 
-### ⚡ JavaScript
+## 🌈 Diseño
 
-JavaScript se utiliza para agregar interactividad a la página.
+El diseño utiliza una estética inspirada en el mundo gamer, utilizando colores RGB, efectos luminosos, bordes animados, tarjetas, botones y diferentes elementos visuales.
 
-Entre sus funciones se encuentran:
-
-- Abrir ventanas de información.
-- Cerrar ventanas.
-- Procesar el cuestionario.
-- Comprobar las respuestas.
-- Calcular la puntuación.
-- Mostrar el resultado obtenido.
-- Generar mensajes dependiendo de la puntuación.
-
-Gracias a JavaScript, el visitante puede interactuar con
-diferentes elementos de la página.
+La página también utiliza una estructura responsive para adaptarse a diferentes tamaños de pantalla.
 
 ---
 
-# 🖥️ Herramienta utilizada para el desarrollo
+## 📚 Estructura del proyecto
 
-El proyecto fue diseñado y desarrollado utilizando
-**Visual Studio Code (VS Code)**.
-
-Visual Studio Code fue utilizado como entorno de desarrollo
-para escribir, organizar y modificar el código HTML5, CSS3 y
-JavaScript que conforman la página web.
-
-El archivo principal del proyecto es:
-
-```text
-index.html
+Proyecto_Videojuegos
+│
+├── index.html
+│
+└── img
+    ├── minecraft.jpg
+    ├── freefire.jpg
+    ├── mobilelegends.jpg
+    ├── roblox.jpg
+    ├── gta.jpg
+    └── honorofkings.jpg
