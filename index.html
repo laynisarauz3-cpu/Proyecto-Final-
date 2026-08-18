@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GAME IMPACT | Videojuegos y desarrollo personal</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #070b12;
+            color: white;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           MENÚ
+        ========================= */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 8px;
+            padding: 14px;
+
+            background: rgba(5, 8, 14, 0.97);
+
+            border-bottom: 2px solid #00e5ff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+
+            padding: 8px 14px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #00e5ff;
+            color: #061018;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           PORTADA
+        ========================= */
+
+        .hero {
+            min-height: 700px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 50px 20px;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 10% 20%, #006eff55, transparent 30%),
+                radial-gradient(circle at 90% 20%, #ff006e55, transparent 30%),
+                radial-gradient(circle at 50% 90%, #00e67644, transparent 30%),
+                linear-gradient(135deg, #080d18, #111827, #0b111c);
+        }
+
+        .hero-content {
+            max-width: 950px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================
+           AUTORES
+        ========================= */
+
+        .creadores {
+            display: inline-block;
+
+            margin-bottom: 25px;
+
+            padding: 15px 30px;
+
+            border-radius: 18px;
+
+            background: rgba(0, 0, 0, 0.40);
+
+            border: 1px solid #00e5ff;
+
+            box-shadow: 0 0 20px #00e5ff33;
+        }
+
+        .creadores p {
+            color: #ffae00;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .creadores h3 {
+            color: white;
+            font-size: 20px;
+            margin: 2px 0;
+        }
+
+        /* =========================
+           TÍTULO
+        ========================= */
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 90px);
+
+            letter-spacing: 5px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 0 10px #00e5ff,
+                0 0 30px #006eff,
+                0 0 60px #ff006e;
+        }
+
+        .hero h1 span {
+            color: #ffae00;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            color: #00e5ff;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #e5edf5;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .hero-button {
+            display: inline-block;
+
+            margin-top: 35px;
+
+            padding: 16px 35px;
+
+            border-radius: 30px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #006eff,
+                    #00e5ff,
+                    #ff006e
+                );
+
+            box-shadow: 0 0 20px #00e5ff66;
+
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            transform: scale(1.1);
+
+            box-shadow:
+                0 0 25px #00e5ff,
+                0 0 50px #ff006e;
+        }
+
+        /* =========================
+           SECCIONES
+        ========================= */
+
+        section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 80px 25px;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .titulo h2 {
+            font-size: 40px;
+            margin-bottom: 12px;
+            color: #00e5ff;
+        }
+
+        .titulo p {
+            max-width: 850px;
+            margin: auto;
+            color: #bdc9d8;
+            font-size: 17px;
+        }
+
+        /* =========================
+           INTRODUCCIÓN
+        ========================= */
+
+        .intro {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 30px;
+
+            align-items: center;
+        }
+
+        .intro-text {
+            font-size: 18px;
+            color: #d9e2ec;
+        }
+
+        .intro-box {
+            padding: 35px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #101b2d,
+                    #16283d
+                );
+
+            border: 2px solid #00e5ff;
+
+            box-shadow: 0 0 25px #00e5ff22;
+        }
+
+        .intro-box h3 {
+            color: #ffae00;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           VIDEOJUEGOS
+        ========================= */
+
+        .games {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+
+            gap: 25px;
+        }
+
+        .game-card {
+            background: #111925;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            border: 2px solid #263244;
+
+            transition: 0.4s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+
+            border-color: #00e5ff;
+
+            box-shadow: 0 10px 35px #00e5ff33;
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 240px;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+        .game-info {
+            padding: 22px;
+        }
+
+        .game-info h3 {
+            font-size: 25px;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .game-info p {
+            color: #aebdce;
+            margin-bottom: 18px;
+        }
+
+        .game-button {
+            width: 100%;
+
+            padding: 12px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #006eff,
+                    #00c6ff
+                );
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .game-button:hover {
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff006e,
+                    #ffae00
+                );
+
+            transform: scale(1.03);
+        }
+
+        /* =========================
+           MODALES
+        ========================= */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+
+            z-index: 2000;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.85);
+
+            padding: 30px;
+
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            max-width: 850px;
+
+            margin: 50px auto;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #111a2b,
+                    #17243a
+                );
+
+            border: 2px solid #00e5ff;
+
+            border-radius: 25px;
+
+            padding: 35px;
+
+            position: relative;
+
+            box-shadow: 0 0 40px #00e5ff33;
+        }
+
+        .close {
+            position: absolute;
+
+            top: 12px;
+            right: 20px;
+
+            font-size: 35px;
+
+            cursor: pointer;
+
+            color: #ff3860;
+        }
+
+        .close:hover {
+            color: #ffae00;
+        }
+
+        .modal-content h2 {
+            color: #00e5ff;
+
+            font-size: 35px;
+
+            margin-bottom: 20px;
+        }
+
+        .modal-content h3 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .positivo-text {
+            color: #00e676;
+        }
+
+        .negativo-text {
+            color: #ff3860;
+        }
+
+        .curioso-text {
+            color: #ffae00;
+        }
+
+        .modal-content p {
+            color: #d5dfeb;
+            font-size: 17px;
+        }
+
+        /* =========================
+           BENEFICIOS
+        ========================= */
+
+        .beneficios {
+            max-width: none;
+
+            padding-left: max(25px, calc((100% - 1150px) / 2));
+            padding-right: max(25px, calc((100% - 1150px) / 2));
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071a25,
+                    #0c1725
+                );
+
+            border-top: 2px solid #00e5ff;
+            border-bottom: 2px solid #00e5ff;
+        }
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+        }
+
+        .card {
+            padding: 30px;
+
+            background: #101925;
+
+            border-radius: 18px;
+
+            border: 1px solid #26364b;
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+
+            border-color: #ffae00;
+
+            box-shadow: 0 0 25px #ffae0030;
+        }
+
+        .icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #00e5ff;
+
+            font-size: 22px;
+
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #c4cfdb;
+        }
+
+        /* =========================
+           HABILIDADES
+        ========================= */
+
+        .habilidades {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+
+            gap: 20px;
+        }
+
+        .habilidad {
+            padding: 25px;
+
+            background: #101722;
+
+            border-radius: 15px;
+
+            border-left: 5px solid #ff006e;
+
+            transition: 0.3s;
+        }
+
+        .habilidad:hover {
+            transform: translateX(8px);
+
+            background: #182333;
+        }
+
+        .habilidad h3 {
+            color: #ffae00;
+            margin-bottom: 8px;
+        }
+
+        .habilidad p {
+            color: #c6d0dc;
+        }
+
+        /* =========================
+           COMPARACIÓN
+        ========================= */
+
+        .comparacion {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 30px;
+        }
+
+        .positivo,
+        .negativo {
+            padding: 35px;
+            border-radius: 20px;
+        }
+
+        .positivo {
+            background:
+                linear-gradient(
+                    135deg,
+                    #052c23,
+                    #0b4034
+                );
+
+            border: 2px solid #00e676;
+        }
+
+        .negativo {
+            background:
+                linear-gradient(
+                    135deg,
+                    #35121b,
+                    #4c1825
+                );
+
+            border: 2px solid #ff3860;
+        }
+
+        .positivo h2 {
+            color: #00e676;
+            margin-bottom: 20px;
+        }
+
+        .negativo h2 {
+            color: #ff3860;
+            margin-bottom: 20px;
+        }
+
+        .comparacion ul {
+            list-style: none;
+        }
+
+        .comparacion li {
+            margin: 12px 0;
+        }
+
+        /* =========================
+           USO RESPONSABLE
+        ========================= */
+
+        .responsable {
+            padding: 45px;
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #252b05,
+                    #353d08
+                );
+
+            border: 2px solid #dfff00;
+        }
+
+        .responsable h2 {
+            color: #dfff00;
+
+            font-size: 35px;
+
+            margin-bottom: 15px;
+        }
+
+        .reglas {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+
+            gap: 20px;
+
+            margin-top: 35px;
+        }
+
+        .regla {
+            padding: 20px;
+
+            background: rgba(0,0,0,0.25);
+
+            border-radius: 15px;
+        }
+
+        /* =========================
+           CUESTIONARIO
+        ========================= */
+
+        #cuestionario {
+            background:
+                linear-gradient(
+                    135deg,
+                    #121827,
+                    #19182e
+                );
+
+            border: 2px solid #9d4edd;
+
+            border-radius: 25px;
+        }
+
+        .pregunta {
+            background: #0b1019;
+
+            padding: 25px;
+
+            margin-bottom: 22px;
+
+            border-radius: 15px;
+
+            border-left: 5px solid #00e5ff;
+        }
+
+        .pregunta h3 {
+            color: #ffae00;
+            margin-bottom: 15px;
+        }
+
+        .opcion {
+            display: block;
+
+            padding: 12px 15px;
+
+            margin: 8px 0;
+
+            border-radius: 10px;
+
+            background: #182131;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .opcion:hover {
+            background: #27374e;
+
+            transform: translateX(5px);
+        }
+
+        .opcion input {
+            margin-right: 10px;
+        }
+
+        .quiz-button {
+            display: block;
+
+            margin: 35px auto;
+
+            padding: 16px 35px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff006e,
+                    #ffae00
+                );
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .quiz-button:hover {
+            transform: scale(1.08);
+
+            box-shadow: 0 0 30px #ff006e77;
+        }
+
+        #resultado {
+            text-align: center;
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+            min-height: 45px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+
+            padding: 45px 20px;
+
+            background: #040609;
+
+            border-top: 2px solid #00e5ff;
+        }
+
+        footer h2 {
+            color: #00e5ff;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #8492a5;
+            margin: 5px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            nav a {
+                font-size: 12px;
+                padding: 7px 9px;
+            }
+
+            .hero {
+                min-height: 620px;
+            }
+
+            .hero h1 {
+                letter-spacing: 2px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .creadores {
+                padding: 12px 20px;
+            }
+
+            .creadores h3 {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 55px 18px;
+            }
+
+            .titulo h2 {
+                font-size: 30px;
+            }
+
+            .modal {
+                padding: 15px;
+            }
+
+            .modal-content {
+                margin: 20px auto;
+                padding: 25px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     MENÚ
+================================================== -->
+
+<nav>
+
+    <a href="#inicio">🏠 Inicio</a>
+
+    <a href="#videojuegos">🎮 Juegos</a>
+
+    <a href="#beneficios">🧠 Beneficios</a>
+
+    <a href="#habilidades">⚡ Habilidades</a>
+
+    <a href="#impacto">⚖️ Impacto</a>
+
+    <a href="#cuestionario">🏆 Quiz</a>
+
+</nav>
+
+
+<!-- ==================================================
+     PORTADA
+================================================== -->
+
+<header class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <div class="creadores">
+
+            <p>
+                ✨ Diseñado y creado por:
+            </p>
+
+            <h3>
+                Laynis Araúz
+            </h3>
+
+            <h3>
+                Cristel del Carmen
+            </h3>
+
+        </div>
+
+
+        <h1>
+            GAME <span>IMPACT</span>
+        </h1>
+
+
+        <h2>
+            🎮 Más que entretenimiento
+        </h2>
+
+
+        <p>
+
+            Descubre cómo los videojuegos pueden influir en las personas,
+            qué habilidades pueden desarrollar, cuáles son sus beneficios,
+            cuáles son sus posibles riesgos y cómo utilizarlos de manera
+            responsable.
+
+        </p>
+
+
+        <a href="#videojuegos" class="hero-button">
+
+            🚀 EXPLORAR EL MUNDO GAMER
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ==================================================
+     INTRODUCCIÓN
+================================================== -->
+
+<section>
+
+    <div class="titulo">
+
+        <h2>
+            🎮 ¿Por qué hablar de videojuegos?
+        </h2>
+
+        <p>
+
+            Los videojuegos forman parte de la cultura digital moderna
+            y ofrecen experiencias diferentes dependiendo del género,
+            la plataforma y la forma de jugar.
+
+        </p>
+
+    </div>
+
+
+    <div class="intro">
+
+        <div class="intro-text">
+
+            <p>
+
+                Un videojuego puede colocar al jugador frente a problemas
+                que requieren análisis, estrategia, creatividad, coordinación
+                y toma de decisiones.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                Construir una estructura, administrar recursos, coordinar
+                un equipo, resolver un desafío o reaccionar ante una situación
+                inesperada son actividades que pueden poner diferentes
+                habilidades en práctica.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                Sin embargo, esto no significa que todos los videojuegos
+                produzcan los mismos efectos. También existen riesgos
+                relacionados con el uso excesivo, el sedentarismo,
+                el descanso y el equilibrio con otras responsabilidades.
+
+            </p>
+
+        </div>
+
+
+        <div class="intro-box">
+
+            <h3>
+                💡 Una idea importante
+            </h3>
+
+            <p>
+
+                El videojuego no debe analizarse solamente como algo
+                positivo o negativo.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                Lo importante es observar
+                <strong>
+                    qué se juega, cuánto tiempo se juega y cómo se integra
+                    el videojuego con las demás actividades.
+                </strong>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     VIDEOJUEGOS
+================================================== -->
+
+<section id="videojuegos">
+
+    <div class="titulo">
+
+        <h2>
+            🔥 Explora los videojuegos
+        </h2>
+
+        <p>
+
+            Selecciona un videojuego para descubrir información,
+            aspectos positivos, posibles aspectos negativos
+            y datos curiosos.
+
+        </p>
+
+    </div>
+
+
+    <div class="games">
+
+
+        <!-- MINECRAFT -->
+
+        <div class="game-card">
+
+            <img
+                src="./img/minecraft.jpg"
+                alt="Minecraft"
+            >
+
+            <div class="game-info">
+
+                <h3>
+                    ⛏️ Minecraft
+                </h3>
+
+                <p>
+                    Construcción, creatividad y exploración.
+                </p>
+
+                <button
+                    class="game-button"
+                    onclick="abrirModal('minecraft')"
+                >
+                    🔎 Ver información
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- FREE FIRE -->
+
+        <div class="game-card">
+
+            <img
+                src="./img/freefire.jpg"
+                alt="Free Fire"
+            >
+
+            <div class="game-info">
+
+                <h3>
+                    🔥 Free Fire
+                </h3>
+
+                <p>
+                    Supervivencia, estrategia y reacción.
+                </p>
+
+                <button
+                    class="game-button"
+                    onclick="abrirModal('freefire')"
+                >
+                    🔎 Ver información
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE LEGENDS -->
+
+        <div class="game-card">
+
+            <img
+                src="./img/mobilelegends.jpg"
+                alt="Mobile Legends"
+            >
+
+            <div class="game-info">
+
+                <h3>
+                    ⚔️ Mobile Legends
+                </h3>
+
+                <p>
+                    Estrategia, roles y cooperación.
+                </p>
+
+                <button
+                    class="game-button"
+                    onclick="abrirModal('mobilelegends')"
+                >
+                    🔎 Ver información
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ROBLOX -->
+
+        <div class="game-card">
+
+            <img
+                src="./img/roblox.jpg"
+                alt="Roblox"
+            >
+
+            <div class="game-info">
+
+                <h3>
+                    🧱 Roblox
+                </h3>
+
+                <p>
+                    Creación, experiencias y comunidad.
+                </p>
+
+                <button
+                    class="game-button"
+                    onclick="abrirModal('roblox')"
+                >
+                    🔎 Ver información
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- GTA -->
+
+        <div class="game-card">
+
+            <img
+                src="./img/gta.jpg"
+                alt="Grand Theft Auto"
+            >
+
+            <div class="game-info">
+
+                <h3>
+                    🚗 GTA
+                </h3>
+
+                <p>
+                    Mundo abierto, exploración y narrativa.
+                </p>
+
+                <button
+                    class="game-button"
+                    onclick="abrirModal('gta')"
+                >
+                    🔎 Ver información
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- HONOR OF KINGS -->
+
+        <div class="game-card">
+
+            <img
+                src="./img/honorofkings.jpg"
+                alt="Honor of Kings"
+            >
+
+            <div class="game-info">
+
+                <h3>
+                    👑 Honor of Kings
+                </h3>
+
+                <p>
+                    Estrategia, cooperación y competencia.
+                </p>
+
+                <button
+                    class="game-button"
+                    onclick="abrirModal('honor')"
+                >
+                    🔎 Ver información
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     MODAL MINECRAFT
+================================================== -->
+
+<div id="minecraft" class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="cerrarModal('minecraft')"
+        >
+            &times;
+        </span>
+
+        <h2>
+            ⛏️ Minecraft
+        </h2>
+
+        <p>
+            Minecraft es un videojuego de mundo abierto basado en
+            exploración, construcción y supervivencia.
+        </p>
+
+        <h3 class="positivo-text">
+            🟢 Dato positivo
+        </h3>
+
+        <p>
+            Puede estimular la creatividad, la resolución de problemas,
+            la planificación y la colaboración.
+        </p>
+
+        <h3 class="negativo-text">
+            🔴 Posible aspecto negativo
+        </h3>
+
+        <p>
+            Una sesión prolongada puede hacer que una persona permanezca
+            demasiado tiempo frente a la pantalla.
+        </p>
+
+        <h3 class="curioso-text">
+            💡 Dato curioso
+        </h3>
+
+        <p>
+            Minecraft puede utilizarse con fines educativos mediante
+            Minecraft Education.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     MODAL FREE FIRE
+================================================== -->
+
+<div id="freefire" class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="cerrarModal('freefire')"
+        >
+            &times;
+        </span>
+
+        <h2>
+            🔥 Free Fire
+        </h2>
+
+        <p>
+            Free Fire es un Battle Royale para dispositivos móviles.
+        </p>
+
+        <h3 class="positivo-text">
+            🟢 Dato positivo
+        </h3>
+
+        <p>
+            Las partidas pueden exigir atención, reacción rápida,
+            toma de decisiones y elaboración de estrategias.
+        </p>
+
+        <h3 class="negativo-text">
+            🔴 Posible aspecto negativo
+        </h3>
+
+        <p>
+            Las partidas consecutivas pueden hacer que algunos jugadores
+            prolonguen demasiado el tiempo de juego.
+        </p>
+
+        <h3 class="curioso-text">
+            💡 Dato curioso
+        </h3>
+
+        <p>
+            Free Fire está diseñado principalmente para dispositivos
+            móviles y utiliza partidas relativamente rápidas.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     MODAL MOBILE LEGENDS
+================================================== -->
+
+<div id="mobilelegends" class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="cerrarModal('mobilelegends')"
+        >
+            &times;
+        </span>
+
+        <h2>
+            ⚔️ Mobile Legends
+        </h2>
+
+        <p>
+            Mobile Legends: Bang Bang es un videojuego competitivo
+            de estrategia en el que los jugadores participan
+            en enfrentamientos por equipos.
+        </p>
+
+        <h3 class="positivo-text">
+            🟢 Dato positivo
+        </h3>
+
+        <p>
+            Puede poner en práctica comunicación, coordinación,
+            planificación y toma de decisiones.
+        </p>
+
+        <h3 class="negativo-text">
+            🔴 Posible aspecto negativo
+        </h3>
+
+        <p>
+            Las sesiones competitivas prolongadas pueden aumentar
+            el tiempo frente a la pantalla y generar frustración.
+        </p>
+
+        <h3 class="curioso-text">
+            💡 Dato curioso
+        </h3>
+
+        <p>
+            Los jugadores pueden asumir diferentes roles dentro
+            de un equipo.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     MODAL ROBLOX
+================================================== -->
+
+<div id="roblox" class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="cerrarModal('roblox')"
+        >
+            &times;
+        </span>
+
+        <h2>
+            🧱 Roblox
+        </h2>
+
+        <p>
+            Roblox es una plataforma donde los usuarios pueden acceder
+            a diferentes experiencias digitales y participar en comunidades.
+        </p>
+
+        <h3 class="positivo-text">
+            🟢 Dato positivo
+        </h3>
+
+        <p>
+            La creación de experiencias puede estimular la creatividad,
+            la experimentación y el interés por el desarrollo digital.
+        </p>
+
+        <h3 class="negativo-text">
+            🔴 Posible aspecto negativo
+        </h3>
+
+        <p>
+            Al ser una plataforma social y en línea, es importante prestar
+            atención a la seguridad digital, la privacidad y el contenido.
+        </p>
+
+        <h3 class="curioso-text">
+            💡 Dato curioso
+        </h3>
+
+        <p>
+            Roblox reúne una gran variedad de experiencias creadas
+            dentro de su plataforma.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     MODAL GTA
+================================================== -->
+
+<div id="gta" class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="cerrarModal('gta')"
+        >
+            &times;
+        </span>
+
+        <h2>
+            🚗 Grand Theft Auto
+        </h2>
+
+        <p>
+            Grand Theft Auto es una serie conocida por sus mundos abiertos,
+            exploración, conducción y narrativas interactivas.
+        </p>
+
+        <h3 class="positivo-text">
+            🟢 Dato positivo
+        </h3>
+
+        <p>
+            Los mundos abiertos pueden incentivar la exploración
+            y permitir diferentes formas de interactuar con el entorno.
+        </p>
+
+        <h3 class="negativo-text">
+            🔴 Posible aspecto negativo
+        </h3>
+
+        <p>
+            Algunos títulos contienen violencia, lenguaje adulto
+            y otros contenidos que no son adecuados para todas las edades.
+        </p>
+
+        <h3 class="curioso-text">
+            💡 Dato curioso
+        </h3>
+
+        <p>
+            Los juegos de mundo abierto permiten explorar diferentes
+            zonas y realizar actividades más allá de la historia principal.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     MODAL HONOR OF KINGS
+================================================== -->
+
+<div id="honor" class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="cerrarModal('honor')"
+        >
+            &times;
+        </span>
+
+        <h2>
+            👑 Honor of Kings
+        </h2>
+
+        <p>
+            Honor of Kings es un videojuego competitivo de estrategia
+            basado en enfrentamientos entre equipos.
+        </p>
+
+        <h3 class="positivo-text">
+            🟢 Dato positivo
+        </h3>
+
+        <p>
+            La coordinación entre jugadores puede desarrollar comunicación,
+            planificación, toma de decisiones y comprensión de diferentes roles.
+        </p>
+
+        <h3 class="negativo-text">
+            🔴 Posible aspecto negativo
+        </h3>
+
+        <p>
+            El carácter competitivo puede generar frustración y aumentar
+            el tiempo de juego si no se establecen límites.
+        </p>
+
+        <h3 class="curioso-text">
+            💡 Dato curioso
+        </h3>
+
+        <p>
+            Los juegos de estrategia por equipos requieren comprender
+            las funciones de diferentes personajes y coordinar acciones.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     BENEFICIOS
+================================================== -->
+
+<section id="beneficios" class="beneficios">
+
+    <div class="titulo">
+
+        <h2>
+            🧠 Beneficios que pueden aportar
+        </h2>
+
+        <p>
+            Dependiendo del género y de la forma de utilización,
+            determinados videojuegos pueden poner en práctica
+            diferentes habilidades.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <div class="icon">🧠</div>
+
+            <h3>
+                Pensamiento crítico
+            </h3>
+
+            <p>
+                Analizar situaciones, comparar opciones y decidir
+                qué estrategia puede ser más conveniente.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🧩</div>
+
+            <h3>
+                Resolución de problemas
+            </h3>
+
+            <p>
+                Encontrar soluciones ante obstáculos y aprender
+                de los errores cometidos.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🎯</div>
+
+            <h3>
+                Atención
+            </h3>
+
+            <p>
+                Algunos juegos requieren mantener la concentración
+                y observar diferentes elementos.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🤝</div>
+
+            <h3>
+                Trabajo en equipo
+            </h3>
+
+            <p>
+                Los juegos cooperativos pueden requerir comunicación,
+                coordinación y organización.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🎨</div>
+
+            <h3>
+                Creatividad
+            </h3>
+
+            <p>
+                Los juegos de construcción y creación permiten
+                experimentar con ideas y diseños.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">⚡</div>
+
+            <h3>
+                Reacción
+            </h3>
+
+            <p>
+                Algunos géneros requieren responder rápidamente
+                ante situaciones cambiantes.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     HABILIDADES
+================================================== -->
+
+<section id="habilidades">
+
+    <div class="titulo">
+
+        <h2>
+            ⚡ ¿Cómo pueden desarrollar habilidades?
+        </h2>
+
+        <p>
+            Algunas experiencias de juego permiten practicar habilidades
+            que también pueden utilizarse en situaciones académicas,
+            creativas y sociales.
+        </p>
+
+    </div>
+
+
+    <div class="habilidades">
+
+
+        <div class="habilidad">
+
+            <h3>
+                🧠 Toma de decisiones
+            </h3>
+
+            <p>
+                Elegir entre diferentes alternativas dependiendo
+                de los objetivos y circunstancias.
+            </p>
+
+        </div>
+
+
+        <div class="habilidad">
+
+            <h3>
+                🗺️ Planificación
+            </h3>
+
+            <p>
+                Organizar recursos, establecer objetivos y anticipar
+                posibles situaciones.
+            </p>
+
+        </div>
+
+
+        <div class="habilidad">
+
+            <h3>
+                💬 Comunicación
+            </h3>
+
+            <p>
+                Coordinar estrategias con otros jugadores y transmitir
+                información.
+            </p>
+
+        </div>
+
+
+        <div class="habilidad">
+
+            <h3>
+                🔄 Adaptación
+            </h3>
+
+            <p>
+                Cambiar una estrategia cuando las condiciones del juego
+                cambian.
+            </p>
+
+        </div>
+
+
+        <div class="habilidad">
+
+            <h3>
+                🏆 Perseverancia
+            </h3>
+
+            <p>
+                Continuar intentando después de cometer errores
+                y aprender de ellos.
+            </p>
+
+        </div>
+
+
+        <div class="habilidad">
+
+            <h3>
+                🎨 Creatividad
+            </h3>
+
+            <p>
+                Crear estructuras, estrategias, diseños o soluciones
+                diferentes.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     IMPACTO POSITIVO Y NEGATIVO
+================================================== -->
+
+<section id="impacto">
+
+    <div class="titulo">
+
+        <h2>
+            ⚖️ Las dos caras de los videojuegos
+        </h2>
+
+        <p>
+            Los videojuegos no tienen un único efecto. El resultado
+            puede depender del contexto, del tipo de juego y del
+            tiempo dedicado a jugar.
+        </p>
+
+    </div>
+
+
+    <div class="comparacion">
+
+
+        <div class="positivo">
+
+            <h2>
+                🟢 Aspectos positivos
+            </h2>
+
+            <ul>
+
+                <li>✔️ Creatividad</li>
+
+                <li>✔️ Resolución de problemas</li>
+
+                <li>✔️ Planificación</li>
+
+                <li>✔️ Comunicación</li>
+
+                <li>✔️ Trabajo en equipo</li>
+
+                <li>✔️ Toma de decisiones</li>
+
+                <li>✔️ Entretenimiento</li>
+
+                <li>✔️ Exploración</li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="negativo">
+
+            <h2>
+                🔴 Posibles aspectos negativos
+            </h2>
+
+            <ul>
+
+                <li>⚠️ Uso excesivo</li>
+
+                <li>⚠️ Sedentarismo</li>
+
+                <li>⚠️ Alteración del horario de sueño</li>
+
+                <li>⚠️ Distracción de responsabilidades</li>
+
+                <li>⚠️ Aislamiento en determinados casos</li>
+
+                <li>⚠️ Exposición a contenido inadecuado</li>
+
+                <li>⚠️ Frustración por la competencia</li>
+
+                <li>⚠️ Falta de equilibrio</li>
+
+            </ul>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     USO RESPONSABLE
+================================================== -->
+
+<section>
+
+    <div class="responsable">
+
+        <h2>
+            🎮 Jugar con inteligencia
+        </h2>
+
+        <p>
+            Disfrutar de los videojuegos no significa abandonar
+            las demás actividades. El objetivo es mantener un equilibrio.
+        </p>
+
+
+        <div class="reglas">
+
+
+            <div class="regla">
+
+                <h3>
+                    ⏰ Controla el tiempo
+                </h3>
+
+                <p>
+                    Establece límites de juego.
+                </p>
+
+            </div>
+
+
+            <div class="regla">
+
+                <h3>
+                    📚 Cumple tus responsabilidades
+                </h3>
+
+                <p>
+                    Estudia y realiza tus tareas.
+                </p>
+
+            </div>
+
+
+            <div class="regla">
+
+                <h3>
+                    🏃 Mantente activo
+                </h3>
+
+                <p>
+                    Combina el juego con actividad física.
+                </p>
+
+            </div>
+
+
+            <div class="regla">
+
+                <h3>
+                    😴 Descansa
+                </h3>
+
+                <p>
+                    Respeta tus horarios de sueño.
+                </p>
+
+            </div>
+
+
+            <div class="regla">
+
+                <h3>
+                    👥 Socializa
+                </h3>
+
+                <p>
+                    Mantén relaciones fuera del videojuego.
+                </p>
+
+            </div>
+
+
+            <div class="regla">
+
+                <h3>
+                    🔞 Elige adecuadamente
+                </h3>
+
+                <p>
+                    Revisa la edad y contenido del videojuego.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     CUESTIONARIO
+================================================== -->
+
+<section id="cuestionario">
+
+    <div class="titulo">
+
+        <h2>
+            🏆 ¿Cuánto aprendiste?
+        </h2>
+
+        <p>
+            Responde las siguientes preguntas basándote en la información
+            que aparece en esta página.
+        </p>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            1. ¿Qué habilidad puede estimular Minecraft?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p1" value="correcta">
+            A) Creatividad y resolución de problemas
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p1" value="incorrecta">
+            B) Eliminar la necesidad de dormir
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p1" value="incorrecta">
+            C) Evitar responsabilidades
+        </label>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            2. ¿Qué tipo de juego es Free Fire?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p2" value="incorrecta">
+            A) Simulador de construcción
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p2" value="correcta">
+            B) Battle Royale
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p2" value="incorrecta">
+            C) Juego exclusivamente educativo
+        </label>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            3. ¿Qué puede desarrollar un juego competitivo por equipos?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p3" value="correcta">
+            A) Comunicación y coordinación
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p3" value="incorrecta">
+            B) Falta de comunicación
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p3" value="incorrecta">
+            C) Falta de planificación
+        </label>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            4. ¿Qué aspecto requiere atención especial en Roblox?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p4" value="incorrecta">
+            A) El tamaño de los mapas
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p4" value="correcta">
+            B) Seguridad y contenido en línea
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p4" value="incorrecta">
+            C) La ausencia de jugadores
+        </label>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            5. ¿Qué característica se relaciona con los mundos abiertos?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p5" value="correcta">
+            A) Exploración y libertad para interactuar
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p5" value="incorrecta">
+            B) No poder explorar
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p5" value="incorrecta">
+            C) No tener ningún entorno
+        </label>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            6. ¿Cuál puede ser un beneficio de los videojuegos?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p6" value="incorrecta">
+            A) Sustituir todas las actividades físicas
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p6" value="correcta">
+            B) Practicar la resolución de problemas
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p6" value="incorrecta">
+            C) Evitar responsabilidades
+        </label>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            7. ¿Cuál puede ser una consecuencia del uso excesivo?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p7" value="correcta">
+            A) Descuidar otras actividades
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p7" value="incorrecta">
+            B) Mejorar automáticamente el sueño
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p7" value="incorrecta">
+            C) Aumentar siempre la actividad física
+        </label>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            8. ¿Qué habilidad está relacionada con organizar recursos?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p8" value="correcta">
+            A) Planificación
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p8" value="incorrecta">
+            B) Sedentarismo
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p8" value="incorrecta">
+            C) Aislamiento
+        </label>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            9. ¿Cuál es una forma de utilizar videojuegos responsablemente?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p9" value="incorrecta">
+            A) Jugar sin límites
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p9" value="correcta">
+            B) Establecer límites de tiempo
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p9" value="incorrecta">
+            C) Dejar de dormir
+        </label>
+
+    </div>
+
+
+    <div class="pregunta">
+
+        <h3>
+            10. ¿Cuál es la principal idea de esta página?
+        </h3>
+
+        <label class="opcion">
+            <input type="radio" name="p10" value="incorrecta">
+            A) Todos los videojuegos son negativos
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p10" value="correcta">
+            B) Los videojuegos pueden tener beneficios y riesgos
+            dependiendo de cómo se utilicen
+        </label>
+
+        <label class="opcion">
+            <input type="radio" name="p10" value="incorrecta">
+            C) Los videojuegos deben sustituir los estudios
+        </label>
+
+    </div>
+
+
+    <button
+        class="quiz-button"
+        onclick="calcularResultado()"
+    >
+        🏆 CALCULAR MI PUNTUACIÓN
+    </button>
+
+
+    <div id="resultado"></div>
+
+</section>
+
+
+<!-- ==================================================
+     CONCLUSIÓN
+================================================== -->
+
+<section>
+
+    <div class="titulo">
+
+        <h2>
+            🚀 Conclusión
+        </h2>
+
+        <p>
+
+            Los videojuegos pueden ofrecer experiencias capaces de estimular
+            creatividad, estrategia, comunicación, exploración y resolución
+            de problemas.
+
+            <br><br>
+
+            Al mismo tiempo, el uso excesivo puede interferir con el descanso,
+            las responsabilidades, la actividad física y otras áreas de la vida.
+
+            <br><br>
+
+            Por eso, el objetivo no debe ser considerar los videojuegos
+            simplemente como buenos o malos, sino aprender a utilizarlos
+            de manera equilibrada y responsable.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     PIE DE PÁGINA
+================================================== -->
+
+<footer>
+
+    <h2>
+        🎮 GAME IMPACT
+    </h2>
+
+    <p>
+        Proyecto Final de HTML5, CSS y JavaScript
+    </p>
+
+    <p>
+        Diseñado y creado por:
+    </p>
+
+    <p>
+        <strong>Laynis Araúz</strong>
+        &
+        <strong>Cristel del Carmen</strong>
+    </p>
+
+    <p>
+        Videojuegos • Desarrollo • Beneficios • Riesgos • Uso responsable
+    </p>
+
+</footer>
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script>
+
+    /* =========================
+       ABRIR MODAL
+    ========================= */
+
+    function abrirModal(id) {
+
+        document.getElementById(id).style.display = "block";
+
+    }
+
+
+    /* =========================
+       CERRAR MODAL
+    ========================= */
+
+    function cerrarModal(id) {
+
+        document.getElementById(id).style.display = "none";
+
+    }
+
+
+    /* =========================
+       CERRAR AL HACER CLIC FUERA
+    ========================= */
+
+    window.onclick = function(event) {
+
+        let modales =
+            document.querySelectorAll(".modal");
+
+        modales.forEach(function(modal) {
+
+            if (event.target === modal) {
+
+                modal.style.display = "none";
+
+            }
+
+        });
+
+    };
+
+
+    /* =========================
+       CUESTIONARIO
+    ========================= */
+
+    function calcularResultado() {
+
+        let puntuacion = 0;
+
+        let totalPreguntas = 10;
+
+
+        for (
+            let i = 1;
+            i <= totalPreguntas;
+            i++
+        ) {
+
+            let respuesta =
+                document.querySelector(
+                    'input[name="p' + i + '"]:checked'
+                );
+
+
+            if (respuesta === null) {
+
+                document.getElementById("resultado").innerHTML =
+                    "⚠️ Debes responder todas las preguntas.";
+
+                document.getElementById("resultado").style.color =
+                    "#ffae00";
+
+                return;
+
+            }
+
+
+            if (
+                respuesta.value === "correcta"
+            ) {
+
+                puntuacion++;
+
+            }
+
+        }
+
+
+        let resultado =
+            document.getElementById("resultado");
+
+
+        if (puntuacion === 10) {
+
+            resultado.innerHTML =
+                "🏆 ¡PERFECTO! 10/10 — ¡Eres un verdadero experto gamer!";
+
+            resultado.style.color =
+                "#00e676";
+
+        }
+
+        else if (puntuacion >= 8) {
+
+            resultado.innerHTML =
+                "🔥 ¡EXCELENTE! " +
+                puntuacion +
+                "/10 — Comprendiste muy bien la información.";
+
+            resultado.style.color =
+                "#00e5ff";
+
+        }
+
+        else if (puntuacion >= 6) {
+
+            resultado.innerHTML =
+                "⚡ ¡MUY BIEN! " +
+                puntuacion +
+                "/10 — Tienes buenos conocimientos sobre el tema.";
+
+            resultado.style.color =
+                "#ffae00";
+
+        }
+
+        else if (puntuacion >= 4) {
+
+            resultado.innerHTML =
+                "🎮 " +
+                puntuacion +
+                "/10 — Puedes volver a explorar la página para aprender más.";
+
+            resultado.style.color =
+                "#ff8c00";
+
+        }
+
+        else {
+
+            resultado.innerHTML =
+                "📚 " +
+                puntuacion +
+                "/10 — Te recomendamos volver a leer la información.";
+
+            resultado.style.color =
+                "#ff3860";
+
+        }
+
+    }
+
+</script>
+
+
+</body>
+
+</html>
